@@ -11,10 +11,6 @@ export class KnaveItem extends Item {
 
     const data = this.system;
 
-    if (this.type === "spell" && typeof data.used === "string") {
-      data.used = data.used === "true";
-    }
-
     if(this.type === "weaponRanged")
     {
       if(data.ammo.value > data.ammo.max)

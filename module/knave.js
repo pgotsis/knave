@@ -3,6 +3,7 @@ import { KnaveActor } from "./actor/actor.js";
 import { KnaveActorSheet } from "./actor/actor-sheet.js";
 import { KnaveItem } from "./item/item.js";
 import { KnaveItemSheet } from "./item/item-sheet.js";
+import { CharacterData, ITEM_MODELS } from "./data-models.mjs";
 
 Hooks.once('init', async function() {
 
@@ -23,6 +24,9 @@ Hooks.once('init', async function() {
   // Define custom Entity classes
   CONFIG.Actor.documentClass = KnaveActor;
   CONFIG.Item.documentClass = KnaveItem;
+
+  CONFIG.Actor.dataModels.character = CharacterData;
+  Object.assign(CONFIG.Item.dataModels, ITEM_MODELS);
 
   // Register sheet application classes
   const { DocumentSheetConfig } = foundry.applications.apps;
@@ -60,7 +64,7 @@ Hooks.once('init', async function() {
   Handlebars.registerHelper('isItemBroken', function(item)
   {
     if(item.type === "spell")
-      return ((item.system.used === true || item.system.used === "true") || !item.system.spellUsable);
+      return (item.system.used || !item.system.spellUsable);
     else
     {
       if(item.system.quality)
