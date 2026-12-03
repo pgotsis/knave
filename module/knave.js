@@ -25,10 +25,9 @@ Hooks.once('init', async function() {
   CONFIG.Item.documentClass = KnaveItem;
 
   // Register sheet application classes
-  Actors.unregisterSheet("core", ActorSheet);
-  Actors.registerSheet("knave", KnaveActorSheet, { makeDefault: true });
-  Items.unregisterSheet("core", ItemSheet);
-  Items.registerSheet("knave", KnaveItemSheet, { makeDefault: true });
+  const { DocumentSheetConfig } = foundry.applications.apps;
+  DocumentSheetConfig.registerSheet(KnaveActor, "knave", KnaveActorSheet, { makeDefault: true });
+  DocumentSheetConfig.registerSheet(KnaveItem, "knave", KnaveItemSheet, { makeDefault: true });
 
   // If you need to add Handlebars helpers, here are a few useful examples:
   Handlebars.registerHelper('concat', function() {
@@ -61,7 +60,7 @@ Hooks.once('init', async function() {
   Handlebars.registerHelper('isItemBroken', function(item)
   {
     if(item.type === "spell")
-      return (item.system.used === "true" || !item.system.spellUsable);
+      return ((item.system.used === true || item.system.used === "true") || !item.system.spellUsable);
     else
     {
       if(item.system.quality)

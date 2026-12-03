@@ -9,10 +9,11 @@ export class KnaveItem extends Item {
   prepareData() {
     super.prepareData();
 
-    // Get the Item's data
-    //const itemData = this.data;
-    const actorData = this.actor ? this.actor : {};
     const data = this.system;
+
+    if (this.type === "spell" && typeof data.used === "string") {
+      data.used = data.used === "true";
+    }
 
     if(this.type === "weaponRanged")
     {

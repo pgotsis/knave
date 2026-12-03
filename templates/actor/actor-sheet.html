@@ -104,8 +104,8 @@
                 <input type="text" name="system.traits.background" value="{{data.system.traits.background}}" data-dtype="string"/>
               </span>
               <span>
-                <label for="system.traits.misfortunes" class="resource-label">Misfortunes</label>
-                <input type="text" name="system.traits.misfortunes" value="{{data.system.traits.misfortunes}}" data-dtype="string"/>
+                <label for="system.traits.misfortune" class="resource-label">Misfortunes</label>
+                <input type="text" name="system.traits.misfortune" value="{{data.system.traits.misfortune}}" data-dtype="string"/>
               </span>
               <span>
                 <label for="system.traits.alignment" class="resource-label">Alignment</label>
@@ -116,7 +116,7 @@
           {{!-- Description Tab --}}
           <div class="tab" data-group="primary" data-tab="description">
             <div class="description-editor knave-character-description">
-                {{editor content=data.system.biography target="system.biography" button=true owner=owner editable=editable}}
+                {{editor data.system.biography target="system.biography" button=true owner=owner editable=editable}}
             </div>
           </div>
         </section>
